@@ -50,7 +50,6 @@ main {
 
 /* FOOTER */
 
-
 /*_____MEDIA QUERIES_____*/
 
 @media (min-width: 768px) {
@@ -62,4 +61,7 @@ main {
 
   /* MAIN */
 
+  main {
+    width: 80%;
+  }
 }
