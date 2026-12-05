@@ -1,14 +1,12 @@
 :root {
-  --primary-color: tomato;
-  --bg-footer: rgb(113, 44, 32);
+  --primary-color: #176cc6;
+  --bg-footer: ;
   --bg-light: #f4f4f4;
-  --text-dark: #333;
+  --text-dark: #000;
   --text-light: #fff;
-  --font-main:
-    system-ui, -apple-system, BlinkMacSystemFont,
-    'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
-    'Open Sans', 'Helvetica Neue', sans-serif;
-  --edges: ;
+  --font-main: Arial, Helvetica, sans-serif;
+  --edges: 5px;
+  --border-color: #999;
 }
 
 /*_____FOR MOBILE_____*/
@@ -34,9 +32,43 @@ body {
 
 section {
   margin-bottom: 3rem;
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
 }
 
 /* HEADER */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 2.5rem;
+  width: 90%;
+  margin: auto;
+}
+
+header .logo {
+  color: var(--primary-color);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+header .logo > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header .logo-text {
+  margin-left: 1rem;
+}
+
+header .logo-icon {
+  width: 50px;
+  margin-left: 0.3rem;
+}
 
 /* MAIN */
 
@@ -44,11 +76,132 @@ main {
   width: 90%;
   margin: auto;
   overflow: hidden;
-  min-height: 100vh;
-  padding-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 2rem;
 }
 
-/* FOOTER */
+/* ADD-FORM */
+
+.add-form {
+  width: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* TEXT-INPUT */
+
+#text-input {
+  width: 100%;
+  height: 35px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.add-btn {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  border: none;
+  border-radius: var(--edges);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  font-weight: bold;
+  transition: 0.1s ease;
+}
+
+.add-btn:hover {
+  background-color: #145faf;
+}
+
+.add-btn:active {
+  transform: translateY(3px);
+}
+
+.add-btn > svg {
+  width: 20px;
+}
+
+/* TASK-LIST */
+
+#task-list {
+  width: 100%;
+  margin: auto;
+}
+
+#task-list > li {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  border-radius: var(--edges);
+  border: 1px solid var(--border-color);
+  margin-bottom: 1.1rem;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.checkbox {
+  width: 25px;
+  height: 25px;
+  margin-right: 0.7rem;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background-color: inherit;
+  color: red;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+}
+
+.delete-btn:active {
+  background-color: #ccc;
+}
+
+/* CLEAR-ALL-BTN */
+
+#clear-all-btn {
+  background-color: inherit;
+  border: none;
+  border: 1px solid var(--border-color);
+  border-radius: var(--edges);
+  width: 100%;
+  padding: 0.5rem;
+}
+
+#clear-all-btn:hover {
+  background-color: #e0e0e0;
+  color: red;
+}
+
+#clear-all-btn:active {
+  background-color: var(--primary-color);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* CHECKED */
+
+.checked {
+  text-decoration: line-through;
+  color: #777;
+}
 
 /*_____MEDIA QUERIES_____*/
 
@@ -58,6 +211,10 @@ main {
   /* GLOBAL */
 
   /* HEADER */
+  header {
+    padding-top: 3.5rem;
+    width: 80%;
+  }
 
   /* MAIN */
 
