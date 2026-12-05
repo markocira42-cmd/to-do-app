@@ -210,8 +210,13 @@ main {
 
   /* GLOBAL */
 
+  body {
+    font-size: 1.1rem;
+  }
+
   /* HEADER */
   header {
+    justify-content: center;
     padding-top: 3.5rem;
     width: 80%;
   }
@@ -219,6 +224,6 @@ main {
   /* MAIN */
 
   main {
-    width: 80%;
+    width: 50%;
   }
 }
