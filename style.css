@@ -169,11 +169,11 @@ main {
   width: 20px;
   height: 20px;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--edges);
 }
 
 .delete-btn:active {
-  background-color: #ccc;
+  background-color: #98caff;
 }
 
 /* CLEAR-ALL-BTN */
@@ -227,5 +227,10 @@ main {
 
   main {
     width: 50%;
+  }
+
+  .delete-btn {
+    width: 23px;
+    height: 23px;
   }
 }
