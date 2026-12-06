@@ -12,28 +12,7 @@ const clearAllBtn = document.querySelector(
 
 const addingForm = document.querySelector('.adding-form');
 
-let tasksArray = [
-  {
-    id: crypto.randomUUID(),
-    text: 'Eat',
-    completed: false,
-  },
-  {
-    id: crypto.randomUUID(),
-    text: 'Sleep',
-    completed: false,
-  },
-  {
-    id: crypto.randomUUID(),
-    text: 'Code',
-    completed: false,
-  },
-  {
-    id: crypto.randomUUID(),
-    text: 'Game',
-    completed: false,
-  },
-];
+let tasksArray = [];
 
 // Functions
 
@@ -43,6 +22,25 @@ const hideElement = (element) => {
 
 const showElement = (element) => {
   element.classList.remove('hide');
+};
+
+const clearField = (inputField) => {
+  inputField.value = '';
+};
+
+const createTask = () => {
+  return {
+    id: crypto.randomUUID(),
+    text: textInput.value.trim(),
+    completed: false,
+  };
+};
+
+const appendMessage = (msg) => {
+  const p = document.createElement('p');
+  p.textContent = msg;
+  p.classList.add('message');
+  taskList.appendChild(p);
 };
 
 const renderTasks = (array) => {
@@ -130,25 +128,6 @@ const renderTasks = (array) => {
   }
 };
 
-const createTask = () => {
-  return {
-    id: crypto.randomUUID(),
-    text: textInput.value.trim(),
-    completed: false,
-  };
-};
-
-const clearField = (inputField) => {
-  inputField.value = '';
-};
-
-const appendMessage = (msg) => {
-  const p = document.createElement('p');
-  p.textContent = msg;
-  p.classList.add('message');
-  taskList.appendChild(p);
-};
-
 // Event Listeners
 
 addingForm.addEventListener('submit', (e) => {
@@ -159,6 +138,19 @@ addingForm.addEventListener('submit', (e) => {
   renderTasks(tasksArray);
 
   clearField(textInput);
+});
+
+clearAllBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+
+  const warning = confirm(
+    'Are you sure you want to Delete all tasks?'
+  );
+
+  if (warning === true) {
+    tasksArray.length = 0;
+    renderTasks(tasksArray);
+  }
 });
 
 // Initial Load

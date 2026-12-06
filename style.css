@@ -34,10 +34,6 @@ section {
   width: 99%;
 }
 
-section:last-child {
-  margin-bottom: 0;
-}
-
 button {
   cursor: pointer;
 }
@@ -195,6 +191,7 @@ main {
 #clear-all-btn:hover {
   background-color: #cee6ff;
   color: red;
+  border: 2px solid red;
 }
 
 #clear-all-btn:active {
@@ -208,7 +205,7 @@ main {
 .checked {
   text-decoration: line-through;
   color: #888;
-  font-weight: lighter;
+  font-weight: light;
 }
 
 /* HIDE */
