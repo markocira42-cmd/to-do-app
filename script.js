@@ -94,6 +94,13 @@ const clearField = (inputField) => {
   inputField.value = '';
 };
 
+const appendMessage = (msg) => {
+  const p = document.createElement('p');
+  p.textContent = msg;
+  p.classList.add('message');
+  taskList.appendChild(p);
+};
+
 // Event Listeners
 
 addingForm.addEventListener('submit', (e) => {
@@ -110,6 +117,7 @@ addingForm.addEventListener('submit', (e) => {
 
 if (tasksArray.length === 0) {
   hideElement(clearAllBtn);
+  appendMessage('No tasks yet');
 } else {
   renderTasks();
 }
