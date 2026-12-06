@@ -12,7 +12,28 @@ const clearAllBtn = document.querySelector(
 
 const addingForm = document.querySelector('.adding-form');
 
-const tasksArray = [];
+let tasksArray = [
+  {
+    id: crypto.randomUUID(),
+    text: 'Eat',
+    completed: false,
+  },
+  {
+    id: crypto.randomUUID(),
+    text: 'Sleep',
+    completed: false,
+  },
+  {
+    id: crypto.randomUUID(),
+    text: 'Code',
+    completed: false,
+  },
+  {
+    id: crypto.randomUUID(),
+    text: 'Game',
+    completed: false,
+  },
+];
 
 // Functions
 
@@ -24,10 +45,10 @@ const showElement = (element) => {
   element.classList.remove('hide');
 };
 
-const renderTasks = () => {
+const renderTasks = (array) => {
   taskList.replaceChildren();
 
-  tasksArray.forEach((task) => {
+  array.forEach((task) => {
     const li = document.createElement('li');
     const div = document.createElement('div');
     const button = document.createElement('button');
@@ -74,11 +95,21 @@ const renderTasks = () => {
         span.classList.remove('checked');
       }
 
-      renderTasks();
+      renderTasks(tasksArray);
     });
 
     button.classList.add('delete-btn');
     button.appendChild(svg);
+
+    button.addEventListener('click', (e) => {
+      e.stopPropagation();
+
+      tasksArray = tasksArray.filter((remainingTasks) => {
+        return remainingTasks.id !== task.id;
+      });
+
+      renderTasks(tasksArray);
+    });
 
     svg.setAttribute('viewBox', '0 0 640 640');
 
@@ -91,7 +122,12 @@ const renderTasks = () => {
     );
   });
 
-  showElement(clearAllBtn);
+  if (tasksArray.length === 0) {
+    hideElement(clearAllBtn);
+    appendMessage('No tasks yet');
+  } else {
+    showElement(clearAllBtn);
+  }
 };
 
 const createTask = () => {
@@ -120,16 +156,11 @@ addingForm.addEventListener('submit', (e) => {
 
   tasksArray.push(createTask());
 
-  renderTasks();
+  renderTasks(tasksArray);
 
   clearField(textInput);
 });
 
 // Initial Load
 
-if (tasksArray.length === 0) {
-  hideElement(clearAllBtn);
-  appendMessage('No tasks yet');
-} else {
-  renderTasks();
-}
+renderTasks(tasksArray);
