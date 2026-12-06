@@ -31,7 +31,7 @@ body {
 
 section {
   margin-bottom: 3rem;
-  width: 100%;
+  width: 99%;
 }
 
 section:last-child {
@@ -86,10 +86,9 @@ main {
   padding-top: 2rem;
 }
 
-/* ADD-FORM */
+/* ADDING-FORM */
 
-.add-form {
-  width: 100%;
+.adding-form {
   margin: auto;
   display: flex;
   flex-direction: column;
@@ -136,7 +135,6 @@ main {
 /* TASK-LIST */
 
 #task-list {
-  width: 100%;
   margin: auto;
 }
 
@@ -206,6 +204,12 @@ main {
 .checked {
   text-decoration: line-through;
   color: #777;
+}
+
+/* HIDE */
+
+.hide {
+  display: none;
 }
 
 /*_____MEDIA QUERIES_____*/
