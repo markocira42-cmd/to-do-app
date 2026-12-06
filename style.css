@@ -101,6 +101,8 @@ main {
   height: 35px;
   padding: 0.5rem 1rem;
   margin-bottom: 0.8rem;
+  border-radius: var(--edges);
+  border: 1px solid var(--border-color);
 }
 
 .add-btn {
