@@ -118,7 +118,7 @@ main {
   justify-content: center;
   padding: 0.5rem;
   font-weight: bold;
-  transition: 0.1s ease;
+  transition: 0s ease;
 }
 
 #add-btn:hover {
