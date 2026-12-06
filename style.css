@@ -154,21 +154,25 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.text {
   font-weight: bold;
+  margin-right: 0.5rem;
 }
 
 .checkbox {
-  width: 25px;
-  height: 25px;
-  margin-right: 0.7rem;
+  min-width: 25px;
+  min-height: 25px;
+  margin-right: 0.8rem;
   cursor: pointer;
 }
 
 .delete-btn {
   background-color: inherit;
   color: red;
-  width: 20px;
-  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
   border: none;
   border-radius: var(--edges);
 }
@@ -203,7 +207,8 @@ main {
 
 .checked {
   text-decoration: line-through;
-  color: #777;
+  color: #888;
+  font-weight: lighter;
 }
 
 /* HIDE */

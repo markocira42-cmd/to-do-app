@@ -57,13 +57,25 @@ const renderTasks = () => {
     span.classList.add('text');
     span.textContent = task.text;
 
-    if (task.completed) {
+    if (task.completed === true) {
       input.checked = true;
       span.classList.add('checked');
     } else {
       input.checked = false;
       span.classList.remove('checked');
     }
+
+    input.addEventListener('change', (e) => {
+      if (e.target.checked === true) {
+        task.completed = true;
+        span.classList.add('checked');
+      } else {
+        task.completed = false;
+        span.classList.remove('checked');
+      }
+
+      renderTasks();
+    });
 
     button.classList.add('delete-btn');
     button.appendChild(svg);
