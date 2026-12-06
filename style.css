@@ -35,6 +35,10 @@ section {
   width: 100%;
 }
 
+section:last-child {
+  margin-bottom: 0;
+}
+
 button {
   cursor: pointer;
 }
@@ -105,7 +109,7 @@ main {
   border: 1px solid var(--border-color);
 }
 
-.add-btn {
+#add-btn {
   background-color: var(--primary-color);
   color: var(--text-light);
   border: none;
@@ -118,15 +122,15 @@ main {
   transition: 0.1s ease;
 }
 
-.add-btn:hover {
+#add-btn:hover {
   background-color: #145faf;
 }
 
-.add-btn:active {
+#add-btn:active {
   transform: translateY(3px);
 }
 
-.add-btn > svg {
+#add-btn > svg {
   width: 20px;
 }
 
