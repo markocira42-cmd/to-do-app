@@ -82,13 +82,9 @@ const renderTasks = (array) => {
     span.classList.add('text');
     span.textContent = task.text;
 
-    if (task.completed === true) {
-      input.checked = true;
-      span.classList.add('checked');
-    } else {
-      input.checked = false;
-      span.classList.remove('checked');
-    }
+    input.checked = task.completed;
+
+    span.classList.toggle('checked', task.completed);
 
     input.addEventListener('change', (e) => {
       task.completed = e.target.checked;
