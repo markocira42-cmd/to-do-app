@@ -14,6 +14,12 @@ const addingForm = document.querySelector('.adding-form');
 
 let tasksArray = [];
 
+if (localStorage.myTasks) {
+  tasksArray = JSON.parse(localStorage.myTasks);
+} else {
+  tasksArray = [];
+}
+
 // Functions
 
 const hideElement = (element) => {
@@ -126,6 +132,12 @@ const renderTasks = (array) => {
   } else {
     showElement(clearAllBtn);
   }
+
+  saveTasks(tasksArray);
+};
+
+const saveTasks = (array) => {
+  localStorage.setItem('myTasks', JSON.stringify(array));
 };
 
 // Event Listeners
