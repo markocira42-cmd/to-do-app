@@ -89,6 +89,8 @@ const renderTasks = (array) => {
     input.addEventListener('change', (e) => {
       task.completed = e.target.checked;
 
+      saveTasks(tasksArray);
+
       renderTasks(tasksArray);
     });
 
@@ -101,6 +103,8 @@ const renderTasks = (array) => {
       tasksArray = tasksArray.filter((remainingTasks) => {
         return remainingTasks.id !== task.id;
       });
+
+      saveTasks(tasksArray);
 
       renderTasks(tasksArray);
     });
@@ -122,8 +126,6 @@ const renderTasks = (array) => {
   } else {
     showElement(clearAllBtn);
   }
-
-  saveTasks(tasksArray);
 };
 
 const saveTasks = (array) => {
@@ -136,6 +138,8 @@ addingForm.addEventListener('submit', (e) => {
   e.preventDefault();
 
   tasksArray.push(createTask());
+
+  saveTasks(tasksArray);
 
   renderTasks(tasksArray);
 
@@ -151,6 +155,9 @@ clearAllBtn.addEventListener('click', (e) => {
 
   if (warning === true) {
     tasksArray.length = 0;
+
+    saveTasks(tasksArray);
+
     renderTasks(tasksArray);
   }
 });
