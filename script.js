@@ -120,7 +120,7 @@ const renderTasks = (array) => {
     );
   });
 
-  if (tasksArray.length === 0) {
+  if (array.length === 0) {
     hideElement(clearAllBtn);
     appendMessage('No tasks yet');
   } else {
