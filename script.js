@@ -91,13 +91,7 @@ const renderTasks = (array) => {
     }
 
     input.addEventListener('change', (e) => {
-      if (e.target.checked === true) {
-        task.completed = true;
-        span.classList.add('checked');
-      } else {
-        task.completed = false;
-        span.classList.remove('checked');
-      }
+      task.completed = e.target.checked;
 
       renderTasks(tasksArray);
     });
