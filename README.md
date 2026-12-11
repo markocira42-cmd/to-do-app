@@ -3,7 +3,7 @@
 A fully functional, data-persistent To-Do application built from scratch using HTML, CSS, and Vanilla JavaScript. This project was built as a capstone to master CRUD operations, state management, and the Document Object Model (DOM).
 
 ## 🚀 Live Demo
-[View the live app here] https://markocira42-cmd.github.io/to-do-app/
+[View the live app here] https://markocira.github.io/to-do-app/
 
 ## ✨ Key Features
 - **Full CRUD Functionality:** Add, read, update (toggle completion), and delete tasks.
